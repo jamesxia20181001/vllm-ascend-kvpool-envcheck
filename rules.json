@@ -1,5 +1,5 @@
 {
-  "schema_version": "7.1",
+  "schema_version": "7.2",
   "supported_hardware": [
     "A2",
     "A3"
@@ -110,6 +110,12 @@
           },
           {
             "hardware": "A2",
+            "backend": "memcache",
+            "page_size": "64K",
+            "minimum": "26.1.0"
+          },
+          {
+            "hardware": "A2",
             "backend": "mooncake",
             "minimum": "25.5.0"
           },
@@ -117,6 +123,12 @@
             "hardware": "A3",
             "backend": "memcache",
             "minimum": "25.5.0"
+          },
+          {
+            "hardware": "A3",
+            "backend": "memcache",
+            "page_size": "64K",
+            "minimum": "26.1.0"
           },
           {
             "hardware": "A3",
@@ -481,7 +493,13 @@
       "probe": "package_versions",
       "evaluator": "package_version",
       "parameters": {
-        "package": "memfabric-hybrid"
+        "package": "memfabric-hybrid",
+        "page_size_thresholds": [
+          {
+            "page_size": "64K",
+            "threshold": "1.3.1"
+          }
+        ]
       },
       "evidence_method": "通过 Python 包元数据确认 memfabric-hybrid 已安装",
       "remediation": {
@@ -508,7 +526,13 @@
       "probe": "package_versions",
       "evaluator": "package_version",
       "parameters": {
-        "package": "memcache-hybrid"
+        "package": "memcache-hybrid",
+        "page_size_thresholds": [
+          {
+            "page_size": "64K",
+            "threshold": "1.3.1"
+          }
+        ]
       },
       "evidence_method": "通过 Python 包元数据确认 memcache-hybrid 已安装",
       "remediation": {
